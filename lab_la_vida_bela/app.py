@@ -76,8 +76,8 @@ def main(config: AppConfig = DEFAULT_CONFIG) -> int:
                     )
 
             current_tick = cv2.getTickCount()
-            elapsed = current_tick - previous_tick
-            fps = cv2.getTickFrequency() / elapsed if elapsed else 0
+            elapsed = max(current_tick - previous_tick, 1)
+            fps = cv2.getTickFrequency() / elapsed
             previous_tick = current_tick
 
             cv2.putText(
