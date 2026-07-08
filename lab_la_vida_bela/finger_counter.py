@@ -8,7 +8,7 @@ FINGER_TIP_IDS = (8, 12, 16, 20)
 FINGER_JOINT_IDS = (6, 10, 14, 18)
 EXPECTED_LANDMARKS = 21
 
-Point = tuple[int, int]
+Point = tuple[int, int]  # (x, y) pixel coordinates
 
 
 def count_raised_fingers(
@@ -24,7 +24,7 @@ def count_raised_fingers(
 
     hand = handedness.lower()
     if hand not in {"left", "right"}:
-        raise ValueError("handedness must be a case-insensitive 'left' or 'right'.")
+        raise ValueError("handedness must be 'Left' or 'Right' (case-insensitive).")
 
     fingers_up: list[bool] = []
 
