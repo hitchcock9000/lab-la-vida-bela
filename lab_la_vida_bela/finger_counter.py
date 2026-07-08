@@ -24,7 +24,7 @@ def count_raised_fingers(
 
     hand = handedness.lower()
     if hand not in {"left", "right"}:
-        raise ValueError("handedness must be 'Left' or 'Right'.")
+        raise ValueError("handedness must be a case-insensitive 'left' or 'right'.")
 
     fingers_up: list[bool] = []
 
