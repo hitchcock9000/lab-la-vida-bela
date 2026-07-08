@@ -28,7 +28,7 @@ pip install -r requirements.txt
 ## Execução
 
 ```bash
-python /home/runner/work/lab-la-vida-bela/lab-la-vida-bela/fingers_up.py
+python fingers_up.py
 ```
 
 Pressione `q` para encerrar.
