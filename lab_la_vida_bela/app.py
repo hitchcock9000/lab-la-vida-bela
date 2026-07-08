@@ -72,6 +72,7 @@ def main(config: AppConfig = DEFAULT_CONFIG) -> int:
                         landmarks_px,
                         hand_label,
                         config.finger_up_threshold,
+                        mirrored=True,
                     )
 
             current_tick = cv2.getTickCount()

@@ -1,6 +1,9 @@
 import unittest
 
-from lab_la_vida_bela.finger_counter import count_raised_fingers, total_raised_fingers
+from lab_la_vida_bela.finger_counter import (
+    count_raised_fingers,
+    total_raised_fingers,
+)
 
 
 class FingerCounterTests(unittest.TestCase):
@@ -46,6 +49,16 @@ class FingerCounterTests(unittest.TestCase):
 
         self.assertEqual(
             count_raised_fingers(landmarks, "Left", threshold=15),
+            [True, False, False, False, False],
+        )
+
+    def test_counts_thumb_up_for_mirrored_right_hand(self):
+        landmarks = self.make_default_landmarks()
+        landmarks[4] = (150, 200)
+        landmarks[2] = (100, 200)
+
+        self.assertEqual(
+            count_raised_fingers(landmarks, "Right", threshold=15, mirrored=True),
             [True, False, False, False, False],
         )
 

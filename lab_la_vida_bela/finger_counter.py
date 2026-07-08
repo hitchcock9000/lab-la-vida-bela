@@ -11,10 +11,22 @@ EXPECTED_LANDMARKS = 21
 Point = tuple[int, int]  # (x, y) pixel coordinates
 
 
+def normalize_handedness(handedness: str, mirrored: bool = False) -> str:
+    """Normalize handedness labels for the coordinate space being evaluated."""
+    hand = handedness.lower()
+    if hand not in {"left", "right"}:
+        raise ValueError("handedness must be 'Left' or 'Right' (case-insensitive).")
+
+    if mirrored:
+        return "left" if hand == "right" else "right"
+    return hand
+
+
 def count_raised_fingers(
     landmarks: Sequence[Point],
     handedness: str,
     threshold: int = 35,
+    mirrored: bool = False,
 ) -> list[bool]:
     """Return a boolean flag per finger indicating whether it is raised."""
     if len(landmarks) != EXPECTED_LANDMARKS:
@@ -22,9 +34,7 @@ def count_raised_fingers(
             f"Expected {EXPECTED_LANDMARKS} landmarks, got {len(landmarks)}."
         )
 
-    hand = handedness.lower()
-    if hand not in {"left", "right"}:
-        raise ValueError("handedness must be 'Left' or 'Right' (case-insensitive).")
+    hand = normalize_handedness(handedness, mirrored=mirrored)
 
     fingers_up: list[bool] = []
 
@@ -48,6 +58,7 @@ def total_raised_fingers(
     landmarks: Sequence[Point],
     handedness: str,
     threshold: int = 35,
+    mirrored: bool = False,
 ) -> int:
     """Return the number of raised fingers for a single hand."""
-    return sum(count_raised_fingers(landmarks, handedness, threshold))
+    return sum(count_raised_fingers(landmarks, handedness, threshold, mirrored))
