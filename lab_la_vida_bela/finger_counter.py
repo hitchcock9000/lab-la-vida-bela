@@ -15,11 +15,11 @@ def normalize_handedness(handedness: str, mirrored: bool = False) -> str:
     """Normalize handedness labels for the coordinate space being evaluated."""
     hand = handedness.lower()
     if hand not in {"left", "right"}:
-        raise ValueError("handedness must be either 'left' or 'right'.")
+        raise ValueError("handedness must be 'Left' or 'Right'.")
 
     if mirrored:
-        return "left" if hand == "right" else "right"
-    return hand
+        return "Left" if hand == "right" else "Right"
+    return hand.capitalize()
 
 
 def count_raised_fingers(
@@ -40,7 +40,7 @@ def count_raised_fingers(
 
     thumb_tip_x = landmarks[THUMB_TIP_ID][0]
     thumb_joint_x = landmarks[THUMB_JOINT_ID][0]
-    if hand == "right":
+    if hand == "Right":
         thumb_up = thumb_tip_x < thumb_joint_x - threshold
     else:
         thumb_up = thumb_tip_x > thumb_joint_x + threshold
