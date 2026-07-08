@@ -92,7 +92,7 @@ def main(config: AppConfig = DEFAULT_CONFIG) -> int:
             )
             cv2.putText(
                 image,
-                f"Dedos: {finger_count}",
+                f"Fingers: {finger_count}",
                 (10, 70),
                 cv2.FONT_HERSHEY_COMPLEX,
                 1,

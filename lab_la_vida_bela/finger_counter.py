@@ -15,7 +15,7 @@ def normalize_handedness(handedness: str, mirrored: bool = False) -> str:
     """Normalize handedness labels for the coordinate space being evaluated."""
     hand = handedness.lower()
     if hand not in {"left", "right"}:
-        raise ValueError("handedness must be 'Left' or 'Right' (case-insensitive).")
+        raise ValueError("handedness must be either 'left' or 'right'.")
 
     if mirrored:
         return "left" if hand == "right" else "right"
